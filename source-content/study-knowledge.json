@@ -26658,6 +26658,214 @@
           "Erro contábil."
         ]
       ]
+    },
+    {
+      "id": "contab-rev-20261129-imobilizado",
+      "subject": "Contabilidade",
+      "targetId": "conta-b-05",
+      "targetTitle": "Imobilizado (CPC 27)",
+      "title": "Imobilizado: gastos posteriores, depreciação, baixa e divulgação",
+      "status": "approved",
+      "updateType": "revisão",
+      "source": "Estudo por questões do TEC (29/11/2026); normas citadas de memória, salvo o art. 187 da Lei 6.404 (Planalto)",
+      "version": 1,
+      "updatedAt": "2026-11-29",
+      "blocks": [
+        {
+          "type": "image",
+          "src": "assets/contab-imobilizado-gastos-ativo.webp",
+          "alt": "Gastos com ativo imobilizado. Não ativados (despesas): manutenção periódica, manutenção corretiva e pequenas peças. Ativados: substituição regular, inspeções e paradas programadas. Gastos que aumentam vida útil ou capacidade devem ser ativados."
+        },
+        {
+          "type": "callout",
+          "kind": "note",
+          "title": "Complemento ao esquema (CPC 27, itens 7 e 12 a 14)",
+          "text": "Para ativar: benefício econômico futuro provável e custo mensurável com confiabilidade. Na substituição, ativa a peça nova e baixa a antiga. Na inspeção, ativa a nova e baixa o saldo da anterior."
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Depreciação",
+              "Quando (CPC 27, item 55)"
+            ],
+            [
+              "Começa",
+              "Quando o ativo está disponível para uso"
+            ],
+            [
+              "Cessa",
+              "Classificação como mantido para venda (CPC 31) ou baixa, o que ocorrer primeiro"
+            ],
+            [
+              "Não cessa",
+              "Ativo ocioso ou retirado de uso, salvo se totalmente depreciado (no método das unidades produzidas a despesa pode ser zero)"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "warning",
+          "title": "Vida útil — TEC 2336665",
+          "text": "É o uso esperado pela empresa, não o informado pelo fabricante: (220.000 − 40.000) ÷ 8 = 22.500 por ano."
+        },
+        {
+          "type": "callout",
+          "kind": "note",
+          "title": "Baixa (CPC 27, itens 67 a 71)",
+          "text": "Baixar na alienação ou quando não se esperam benefícios futuros. Ganho ou perda = valor líquido da alienação − valor contábil, no resultado. O ganho não é receita de venda, salvo quem rotineiramente vende bens antes alugados (item 68A). Anotação do estudo: Lei 6.404/76: ganho na venda de imobilizado classificado como Outras Receitas Operacionais."
+        },
+        {
+          "type": "callout",
+          "kind": "warning",
+          "title": "Ressalva sobre a Lei 6.404/76",
+          "text": "O art. 187 não trata do ganho na venda de imobilizado nem usa a expressão “Outras Receitas Operacionais”. O inciso IV traz “o lucro ou prejuízo operacional, as outras receitas e as outras despesas”."
+        },
+        {
+          "type": "reference",
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/l6404consol.htm",
+          "text": "Lei 6.404/76 no Planalto"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Divulgação (TEC 2346655)",
+              "Itens"
+            ],
+            [
+              "Obrigatória (item 74)",
+              "Inclui os gastos reconhecidos no valor contábil durante a construção"
+            ],
+            [
+              "Incentivada (item 79)",
+              "Ocioso temporariamente; totalmente depreciado em uso; retirado de uso e não mantido para venda; valor justo muito diferente do custo"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contab-rev-20261129-impairment",
+      "subject": "Contabilidade",
+      "targetId": "conta-b-03",
+      "targetTitle": "Redução ao Valor Recuperável",
+      "title": "Impairment: perda, reversão e teste anual",
+      "status": "approved",
+      "updateType": "revisão",
+      "source": "Estudo por questões do TEC (29/11/2026); normas citadas de memória, salvo o art. 187 da Lei 6.404 (Planalto)",
+      "version": 1,
+      "updatedAt": "2026-11-29",
+      "blocks": [
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Situação",
+              "O que fazer"
+            ],
+            [
+              "Contábil maior que o recuperável",
+              "Perda = contábil − recuperável"
+            ],
+            [
+              "Contábil menor ou igual, sem perda anterior",
+              "Nada"
+            ],
+            [
+              "Recuperável subiu, com perda anterior",
+              "Reverter até o contábil que existiria sem a perda"
+            ],
+            [
+              "Perda de goodwill",
+              "Nunca reverte"
+            ]
+          ]
+        },
+        {
+          "type": "formula",
+          "text": "Recuperável = maior entre valor justo líquido de despesas de venda e valor em uso"
+        },
+        {
+          "type": "callout",
+          "kind": "warning",
+          "title": "Ordem do cálculo — TEC 3557767",
+          "text": "Primeiro amortize ou deprecie o período, depois teste: 3.875.000 − 250.000 = 3.625.000; recuperável 3.500.000; perda 125.000."
+        },
+        {
+          "type": "callout",
+          "kind": "warning",
+          "title": "Reversão — TEC 3567012",
+          "text": "Intangível de vida indefinida (não amortiza), contábil 3.000.000, recuperável 4.000.000, perda anterior 800.000: reverte até o teto, saldo 3.800.000."
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Ativo",
+              "Quando testar"
+            ],
+            [
+              "Vida útil definida",
+              "Só com indício de perda"
+            ],
+            [
+              "Vida indefinida, intangível não disponível para uso e goodwill",
+              "Todo ano"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contab-rev-20261129-caixa-pecld",
+      "subject": "Contabilidade",
+      "targetId": "conta-b-01",
+      "targetTitle": "Disponibilidades",
+      "title": "Caixa e equivalentes e natureza da PECLD",
+      "status": "approved",
+      "updateType": "revisão",
+      "source": "Estudo por questões do TEC (29/11/2026); normas citadas de memória, salvo o art. 187 da Lei 6.404 (Planalto)",
+      "version": 1,
+      "updatedAt": "2026-11-29",
+      "blocks": [
+        {
+          "type": "callout",
+          "kind": "warning",
+          "title": "Caixa e equivalentes — TEC 2369050",
+          "text": "Entram depósitos à vista e aplicações de curtíssimo prazo (em regra até 3 meses da aquisição), líquidas e de risco insignificante. Moeda digital e adiantamento a funcionário não entram: 23.000 + 15.000 = 38.000."
+        },
+        {
+          "type": "callout",
+          "kind": "warning",
+          "title": "PECLD — TEC 2369052",
+          "text": "Conta redutora do ativo, de natureza credora. Lançamento: D despesa / C perdas estimadas. 5% de 50.000 = 2.500."
+        }
+      ]
+    },
+    {
+      "id": "contab-rev-20261129-titulo-custo-amortizado",
+      "subject": "Contabilidade",
+      "targetId": "conta-b-04",
+      "targetTitle": "Instrumentos Financeiros (CPC 48)",
+      "title": "Perda em título mensurado ao custo amortizado",
+      "status": "approved",
+      "updateType": "revisão",
+      "source": "Estudo por questões do TEC (29/11/2026); normas citadas de memória, salvo o art. 187 da Lei 6.404 (Planalto)",
+      "version": 1,
+      "updatedAt": "2026-11-29",
+      "blocks": [
+        {
+          "type": "formula",
+          "text": "Perda = valor contábil − valor presente dos fluxos de caixa esperados"
+        },
+        {
+          "type": "callout",
+          "kind": "warning",
+          "title": "TEC 2792329",
+          "text": "400.000 − (262.962 + 87.040) = 49.998. Não compare somas nominais de fluxos."
+        }
+      ]
     }
   ]
 }

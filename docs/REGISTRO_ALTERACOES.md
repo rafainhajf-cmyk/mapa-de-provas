@@ -3,6 +3,14 @@
 Entradas novas no topo. Formato: data — quem — o que mudou — arquivos — pendências.
 
 
+## 2026-11-29 (Claude) — Contabilidade: revisões do estudo por questões (autorizado: "pode publicar")
+
+- 4 esquemas novos, sem alterar os existentes: imobilizado (com a imagem original do usuário), impairment, caixa/PECLD e título ao custo amortizado.
+- Novo tipo de bloco `image` em `study-knowledge.js` (só arquivos de `assets/`); versões de cache atualizadas.
+- Arquivos: `study-knowledge.json`, `study-knowledge.js`, `study-knowledge-ui.js` (v6), `dificuldades.html`, `assets/contab-imobilizado-gastos-ativo.webp`.
+- Testes: build ok; 14 passando e 1 falhando (81 seções da apostila), falha que já existia antes.
+- Pendências: lançar na planilha de controle; normas CPC citadas de memória (só o art. 187 da Lei 6.404 conferido no Planalto).
+
 ## 2026-11-28 (Claude) — Poder de polícia: fluxo do ciclo depois das correções (pedido do usuário)
 
 - No layout `original-first`, o esquema do assunto passa a vir depois do bloco de correções.

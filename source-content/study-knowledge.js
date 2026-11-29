@@ -2,7 +2,7 @@
 // Nenhuma linha pendente, rascunho ou rejeitada deve aparecer no site.
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-const allowed=new Set(['paragraph','callout','table','flowchart','formula','reference']);
+const allowed=new Set(['paragraph','callout','table','flowchart','formula','reference','image']);
 export function parseKnowledgeBundle(bundle){
  if(!bundle||bundle.schemaVersion!==1||!Array.isArray(bundle.records))throw Error('Pacote de esquemas inválido');
  const ids=new Set(),valid=[];
@@ -33,6 +33,7 @@ function blockHTML(b){
  if(b.type==='callout')return '<aside class="review-callout '+(['rule','danger','warning','note'].includes(b.kind)?b.kind:'note')+'"><strong>'+esc(b.title)+'</strong><p>'+esc(b.text)+'</p></aside>';
  if(b.type==='table')return '<div class="study-note-table"><table><tbody>'+(b.rows||[]).map((row,i)=>'<tr>'+row.map(cell=>i===0?'<th>'+esc(cell)+'</th>':'<td>'+esc(cell)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
  if(b.type==='flowchart')return '<section class="review-flow"><h4>'+esc(b.title||'Sequência')+'</h4><ol>'+(b.steps||[]).map(step=>{const x=typeof step==='string'?{label:step}:step;return '<li><strong>'+esc(x.label)+'</strong><p>'+esc(x.text)+'</p></li>'}).join('')+'</ol></section>';
+ if(b.type==='image')return /^assets\/[-a-z0-9]+\.(webp|png|jpg)$/.test(b.src||'')?'<figure style="margin:0 0 14px"><a href="./'+b.src+'" target="_blank" rel="noopener"><img src="./'+b.src+'" alt="'+esc(b.alt)+'" loading="lazy" style="max-width:100%;height:auto"></a></figure>':'';
  if(b.type==='reference'){const u=safeLink(b.url);return u?'<p><a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(b.text||'Consultar fonte')+' ↗</a></p>':'';}
  return '';
 }
