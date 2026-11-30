@@ -3,6 +3,13 @@
 Entradas novas no topo. Formato: data — quem — o que mudou — arquivos — pendências.
 
 
+## 2026-11-30 (Claude) — Contabilidade: reversão de perda em ativo reavaliado (autorizado: "pode")
+
+- `contab-rev-20261129-impairment` passou à versão 2: quadro, pegadinha e exemplo somados aos blocos existentes.
+- Fonte: CPC 01 (R1), itens 119 e 120 (Resolução CVM 90, leitura parcial do PDF). Exemplo numérico didático.
+- Arquivos: `study-knowledge.json`, `REGISTRO_ALTERACOES.md`. Planilha: linha em "Conteúdos estruturados".
+- Pendência: os outros 3 esquemas de 29/11 continuam sem linha na planilha.
+
 ## 2026-11-29 (Claude) — Contabilidade: revisões do estudo por questões (autorizado: "pode publicar")
 
 - 4 esquemas novos, sem alterar os existentes: imobilizado (com a imagem original do usuário), impairment, caixa/PECLD e título ao custo amortizado.

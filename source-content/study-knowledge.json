@@ -26752,10 +26752,10 @@
       "targetTitle": "Redução ao Valor Recuperável",
       "title": "Impairment: perda, reversão e teste anual",
       "status": "approved",
-      "updateType": "revisão",
-      "source": "Estudo por questões do TEC (29/11/2026); normas citadas de memória, salvo o art. 187 da Lei 6.404 (Planalto)",
-      "version": 1,
-      "updatedAt": "2026-11-29",
+      "updateType": "incremental",
+      "source": "Estudo por questões do TEC (29/11/2026); normas citadas de memória, salvo o art. 187 da Lei 6.404 (Planalto); complemento de 30/11/2026: CPC 01 (R1), itens 117, 119 e 120 (Resolução CVM 90)",
+      "version": 2,
+      "updatedAt": "2026-11-30",
       "blocks": [
         {
           "type": "table",
@@ -26814,6 +26814,37 @@
               "Todo ano"
             ]
           ]
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Reversão da perda (exceto goodwill)",
+              "Onde reconhecer"
+            ],
+            [
+              "Ativo não reavaliado",
+              "Resultado"
+            ],
+            [
+              "Ativo reavaliado: regra",
+              "Outros resultados abrangentes (reserva de reavaliação); tratada como aumento de reavaliação"
+            ],
+            [
+              "Ativo reavaliado: parcela que reverte perda antes reconhecida no resultado",
+              "Resultado"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "kind": "danger",
+          "title": "Pegadinha",
+          "text": "Em ativo reavaliado, a reversão é tratada como aumento de reavaliação (item 119), mas nem toda ela vai para outros resultados abrangentes: volta ao resultado a parcela cuja perda passou pelo resultado (item 120)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Exemplo didático, sem depreciação: reserva de 200; perda de 300 (200 contra a reserva e 100 no resultado). Reversão de 250: 100 no resultado e 150 em outros resultados abrangentes."
         }
       ]
     },
