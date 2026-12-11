@@ -3,6 +3,12 @@
 Entradas novas no topo. Formato: data — quem — o que mudou — arquivos — pendências.
 
 
+## 2026-12-10 (ChatGPT) — Acesso visível ao registro de erros
+
+- Conferência da publicação 748682d (READY) encontrou o novo botão fora da área visível em telas intermediárias, devido ao menu centralizado existente.
+- Ajuste limitado: Erros de estudo logo após Mapa de Provas e menu com rolagem horizontal a partir do início. Formulário e dados permanecem iguais; versões de cache atualizadas.
+- Arquivos: study-errors.js, study-errors.css, study-sync.js e HTMLs carregadores. Publicação autorizada como parte da mesma melhoria.
+
 ## 2026-12-10 (ChatGPT) — Motivo do erro no pré-edital (pedido explícito do usuário)
 
 - Implementado: quatro classificações (nunca estudei; já estudei, mas não domino; já dominava, mas esqueci; distração/interpretação), sem opção presumida. Erros anteriores seguem como Não informado até escolha explícita.

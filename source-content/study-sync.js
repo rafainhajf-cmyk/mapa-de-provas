@@ -45,4 +45,4 @@ window.addEventListener('offline',()=>{if(config.code)announce('Sem conexão. Al
 window.addEventListener('pagehide',()=>{if(!config.code||!navigator.onLine)return;const entries=Object.fromEntries(Object.entries(meta.dirty).slice(0,50));if(!Object.keys(entries).length)return;const body=JSON.stringify({entries});if(new TextEncoder().encode(body).length>60000)return;fetch(endpoint(),{method:'POST',headers:{Authorization:'Bearer '+config.code,'Content-Type':'application/json'},body,credentials:'omit',keepalive:true}).catch(()=>{});});
 
 // Registro de erros usa o mesmo perfil de sincronização, sem alterar os baralhos.
-import('./study-errors.js?v=1').catch(error=>console.warn('Registro de erros indisponível:',error.message));
+import('./study-errors.js?v=2').catch(error=>console.warn('Registro de erros indisponível:',error.message));
