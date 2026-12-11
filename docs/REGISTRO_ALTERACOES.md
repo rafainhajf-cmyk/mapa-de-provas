@@ -3,6 +3,15 @@
 Entradas novas no topo. Formato: data — quem — o que mudou — arquivos — pendências.
 
 
+## 2026-12-10 (ChatGPT) — Motivo do erro no pré-edital (pedido explícito do usuário)
+
+- Implementado: quatro classificações (nunca estudei; já estudei, mas não domino; já dominava, mas esqueci; distração/interpretação), sem opção presumida. Erros anteriores seguem como Não informado até escolha explícita.
+- Campo ao selecionar Errei em Contabilidade; botão Registrar erro no detalhe das questões do mapa e do Normativo; painel Erros de estudo para qualquer matéria, com registro por questão/assunto, filtros, edição e exportação JSON.
+- Preservação: nova chave mapa-study-errors-v1, sincronizada por questão no perfil existente. Sem migração destrutiva, alterações em gabaritos ou gravação nos baralhos. Histórico, notas e resultados anteriores permanecem intactos.
+- Arquivos: source-content/study-errors{-core.js,.js,.css}, study-sync{-core.js,.js}, lib/study-sync-core.mjs, HTMLs que carregam sincronização, normativo.js, package.json e study-errors.test.mjs.
+- Verificado: build (398 arquivos privados); 40/41 testes passam. A única falha é anterior à mudança: review-blocks.test.mjs espera 81 seções, mas a base já tem 209. Novos testes, login e sincronização aprovados. Navegador isolado: quatro motivos, filtros, recarga, sentinelas de resultados/notas/revisões preservadas, formulário a 390px; zero erros de console no fluxo conferido.
+- Publicação autorizada pelo pedido atual no site existente; conferir READY e interface após o envio. Base para reversão: 526c746; produção anterior dpl_AbcK1rSbSSkQySm2cL1XnDbhkyvW. Backup local da revisão anterior em auditoria/pre-edital-base-2026-12-10.bundle (fora do repositório). Registro não equivale a backup dos dados pessoais reais.
+
 ## 2026-11-30 (Claude) — Contabilidade: reversão de perda em ativo reavaliado (autorizado: "pode")
 
 - `contab-rev-20261129-impairment` passou à versão 2: quadro, pegadinha e exemplo somados aos blocos existentes.

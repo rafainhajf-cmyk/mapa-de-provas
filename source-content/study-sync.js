@@ -1,4 +1,4 @@
-import {SYNC_STORES,flattenStore,mergeEntries,materialize,compareRegisters} from './study-sync-core.js?v=95';
+import {SYNC_STORES,flattenStore,mergeEntries,materialize,compareRegisters} from './study-sync-core.js?v=96';
 const CONFIG='mapa-study-sync-config-v1',META='mapa-study-sync-state-v1';
 const REMOTE='https://mapa-de-provas.vercel.app/api/estudos/sync';
 const uid=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');
@@ -43,3 +43,6 @@ setInterval(()=>{if(!document.hidden&&config.code)sync()},60000);
 
 window.addEventListener('offline',()=>{if(config.code)announce('Sem conexão. Alterações salvas neste aparelho.');});
 window.addEventListener('pagehide',()=>{if(!config.code||!navigator.onLine)return;const entries=Object.fromEntries(Object.entries(meta.dirty).slice(0,50));if(!Object.keys(entries).length)return;const body=JSON.stringify({entries});if(new TextEncoder().encode(body).length>60000)return;fetch(endpoint(),{method:'POST',headers:{Authorization:'Bearer '+config.code,'Content-Type':'application/json'},body,credentials:'omit',keepalive:true}).catch(()=>{});});
+
+// Registro de erros usa o mesmo perfil de sincronização, sem alterar os baralhos.
+import('./study-errors.js?v=1').catch(error=>console.warn('Registro de erros indisponível:',error.message));

@@ -1,0 +1,31 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {ERROR_REASONS,errorId,saveError,errorSummary} from './source-content/study-errors-core.js';
+import {flattenStore,materialize,mergeEntries} from './lib/study-sync-core.mjs';
+test('classifica sem presumir motivo e preserva outros erros',()=>{
+ assert.equal(Object.keys(ERROR_REASONS).length,4);
+ const old={'tec:1':{id:'tec:1',reason:'forgot',subject:'LTE',topic:'ICMS',notes:'Minha nota'}};
+ const snapshot=JSON.stringify(old);
+ const next=saveError(old,{question:'https://www.tecconcursos.com.br/questoes/2558417',subject:'Macroeconomia',topic:'BPM5 × BPM6',reason:'never-studied'},'2026-12-10T12:00:00Z');
+ assert.equal(JSON.stringify(old),snapshot);
+ assert.deepEqual(next['tec:1'],old['tec:1']);
+ assert.equal(next['tec:2558417'].reason,'never-studied');
+ assert.equal(errorId('TEC-2558417'),'tec:2558417');
+ assert.equal(errorId('2558417'),'tec:2558417');
+ assert.equal(errorId('IA-11','Contabilidade'),'Contabilidade:IA-11');
+ const unclassified=saveError(next,{question:'23',subject:'LTE',topic:'IPVA',reason:''});
+ assert.equal(unclassified['tec:23'].reason,'');
+ assert.equal(errorSummary(unclassified).unclassified,1);
+ assert.equal(errorSummary(unclassified)['never-studied'],1);
+ assert.throws(()=>saveError(next,{question:'23',subject:'LTE',topic:'IPVA',reason:'inventado'}));
+ const again=saveError(next,{question:'2558417',subject:'Macroeconomia',topic:'BPM5 × BPM6',reason:'not-mastered'});
+ assert.equal(Object.keys(again).length,2);
+});
+test('motivos sincronizam por questão sem sobrescrever os outros registros',()=>{
+ const key='mapa-study-errors-v1',a=flattenStore(key,{'tec:1':{reason:'never-studied'}}),b=flattenStore(key,{'tec:2':{reason:'not-mastered'}});
+ assert.equal(Object.keys(a).length,1);
+ const wrap=flat=>Object.fromEntries(Object.entries(flat).map(([id,value])=>[id,{clock:1,device:'a'.repeat(32),deleted:false,value}]));
+ const out=materialize(mergeEntries(wrap(a),wrap(b)),{[key]:{},'mapa-study-observations-v1':{old:'Preservar'}});
+ assert.equal(Object.keys(out[key]).length,2);
+ assert.equal(out['mapa-study-observations-v1'].old,'Preservar');
+});
