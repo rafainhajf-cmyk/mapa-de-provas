@@ -3,6 +3,14 @@
 Entradas novas no topo. Formato: data — quem — o que mudou — arquivos — pendências.
 
 
+## 2026-12-11 (ChatGPT) — Refazer caderno de Contabilidade SEFAZ-CE
+
+- Adicionado modo de prova com as 25 questões de Contabilidade do caderno TEC enviado pelo usuário; respostas e gabarito aparecem apenas após a entrega.
+- Temporizador de 75 minutos como referência proporcional (3 min por questão, conforme prova FCC de 80 questões/4h); o caderno é ordenado por assunto, não corresponde à prova integral nem à ordem oficial.
+- Histórico de tentativas, repetição completa ou só das erradas, e classificação de erros no registro existente. Progresso do caderno anterior e demais dados preservados.
+- Arquivos: accounting-simulado.{html,css,js}, accounting-simulado-core.js, accounting-sefaz-ce-2026.js, contabilidade-exercicios.html, package.json e accounting-simulado.test.mjs.
+- Verificado: build, 5 testes novos e fluxo visual de início, resposta, entrega, gabarito e repetição. Na suíte completa, 45 passaram; falha preexistente em review-blocks.test.mjs (espera 81 seções, base atual tem 209).
+
 ## 2026-12-10 (ChatGPT) — Acesso visível ao registro de erros
 
 - Conferência da publicação 748682d (READY) encontrou o novo botão fora da área visível em telas intermediárias, devido ao menu centralizado existente.
